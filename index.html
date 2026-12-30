@@ -282,6 +282,17 @@ footer .legal{border-top:1px solid rgba(255,255,255,.12);padding-top:20px;displa
 #toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);background:var(--navy-950);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;opacity:0;transition:all .3s;z-index:300;box-shadow:var(--shadow-lg)}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 
+
+/* Selector de año */
+.yr{display:inline-flex;padding:4px;border-radius:12px;gap:4px}
+.yr button{font:inherit;font-size:13.5px;font-weight:700;font-family:var(--font-head);padding:7px 16px;border-radius:9px;border:none;background:transparent;cursor:pointer;transition:all .2s}
+.yr-dark{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2)}
+.yr-dark button{color:rgba(255,255,255,.75)}
+.yr-dark button[aria-pressed="true"]{background:#fff;color:var(--navy-900);box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.yr-light{background:#EEF4F8;border:1px solid var(--line)}
+.yr-light button{color:var(--muted)}
+.yr-light button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.yr-wrap{display:flex;align-items:center;gap:12px;margin:-8px 0 26px;font-size:14px;opacity:.95}
 /* ---------- Responsive ---------- */
 @media (max-width:1180px){
   .nav a{padding:8px 9px;font-size:13.5px}
@@ -353,14 +364,15 @@ footer .legal{border-top:1px solid rgba(255,255,255,.12);padding-top:20px;displa
   <span class="drop d1"></span><span class="drop d2"></span><span class="drop d3"></span>
   <div class="wrap">
     <div class="reveal">
-      <span class="eyebrow"><span class="dot"></span>Reporte de gestión · Año fiscal <span id="yearTxt">2026</span></span>
+      <span class="eyebrow"><span class="dot"></span>Reporte de gestión · Año fiscal <span class="yearTxt">2026</span></span>
       <h1>Seguimiento de la <span>Ejecución Presupuestal</span></h1>
       <p class="lead">Avance del gasto de SEDAPAR S.A. por <span data-term="Clasificador">clasificador</span>, <span data-term="Genérica">genérica</span> y gerencia, frente al <span data-term="PIM">PIM</span>, incluyendo el seguimiento del <span data-term="Devengado">devengado</span> de cada proyecto de inversión.</p>
       <div class="hero-meta">
-        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Información al <b id="cutTxt">—</b></span>
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span id="cutLbl">Información al</span> <b id="cutTxt">—</b></span>
         <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>Actualización mensual</span>
         <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span id="respTxt">Especialista de Evaluación y Formulación Presupuestal</span></span>
       </div>
+      <div class="yr-wrap"><span>Año fiscal:</span><div class="yr yr-dark" role="group" aria-label="Año fiscal del reporte"></div></div>
       <div class="cta">
         <a class="btn btn-primary" href="#dashboard">Ver el dashboard
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -426,7 +438,8 @@ footer .legal{border-top:1px solid rgba(255,255,255,.12);padding-top:20px;displa
 
       <div class="viewer reveal">
         <div class="viewer-bar">
-          <div class="title">Ejecutado con Personal e Inversiones <span class="pill" id="pill">Hoja 1 de 6</span></div>
+          <div class="title">Ejecutado con Personal e Inversiones <span id="rptYear">2026</span> <span class="pill" id="pill">Hoja 1 de 6</span></div>
+          <div class="yr yr-light" role="group" aria-label="Año fiscal del reporte"></div>
           <div class="actions">
             <button class="ibtn" id="btnFocus" title="Ocultar/mostrar guía">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg><span>Modo enfoque</span></button>
@@ -600,16 +613,26 @@ footer .legal{border-top:1px solid rgba(255,255,255,.12);padding-top:20px;displa
    CONFIGURACIÓN – lo único que hay que editar cada mes
    ===================================================================== */
 const CONFIG = {
-  // 1) Último día del mes con información cargada (AAAA-MM-DD)
-  fechaCorte: "2026-12-28",
+  // Año que se muestra al abrir la página (cámbialo a "2027" cuando haya datos de 2027)
+  anioPorDefecto: "2026",
 
-  // 2) Enlace "Publicar en la web" de Power BI (no cambia si se republica el mismo reporte)
-  reportUrl: "https://app.powerbi.com/view?r=eyJrIjoiYmRhOTcxOTgtMzdkMS00OTcwLWE1ZjEtM2Y5OGJkYjhjMzBmIiwidCI6IjE3ZTIyMzcyLTFmMjMtNDlhMS1hNmE5LTE4OTdlNGM0NDVhMSJ9",
-
-  // 3) (Opcional) ID interno de cada hoja para que la guía salte directo a ella.
-  //    Se obtiene en Power BI Service: al abrir cada hoja, la URL termina en .../ReportSectionXXXX
-  //    Copia solo ese texto (ej. "ReportSection3a5b...") en el orden de las hojas.
-  pageNames: ["ed8bc19729c9397459ed", "69e3d4e2155879a9c405", "c8e5d4421f42edf59e30", "265424a6cd67c5a6c740", "b128c9a9702a270960c4", "b662d09b8fbe3c66e5e7"],
+  // Un bloque por año fiscal. Cada mes solo se edita la fechaCorte del año que corresponda.
+  reportes: {
+    "2026": {
+      // Último día del mes con información cargada (AAAA-MM-DD)
+      fechaCorte: "2026-11-30",
+      // Enlace "Publicar en la web" del informe de ese año
+      reportUrl: "https://app.powerbi.com/view?r=eyJrIjoiYmRhOTcxOTgtMzdkMS00OTcwLWE1ZjEtM2Y5OGJkYjhjMzBmIiwidCI6IjE3ZTIyMzcyLTFmMjMtNDlhMS1hNmE5LTE4OTdlNGM0NDVhMSJ9",
+      // ID de cada hoja, en el orden de la guía (se toma de la URL en Power BI Service)
+      pageNames: ["ed8bc19729c9397459ed", "69e3d4e2155879a9c405", "c8e5d4421f42edf59e30", "265424a6cd67c5a6c740", "b128c9a9702a270960c4", "b662d09b8fbe3c66e5e7"]
+    },
+    "2027": {
+      // Vacío ("") mientras no exista el primer cierre mensual del año
+      fechaCorte: "",
+      reportUrl: "https://app.powerbi.com/view?r=eyJrIjoiMTg5Mjc0NWUtOTEzZi00NmUxLWEzMjEtYWQwYjEwOWQxMGIwIiwidCI6IjE3ZTIyMzcyLTFmMjMtNDlhMS1hNmE5LTE4OTdlNGM0NDVhMSJ9",
+      pageNames: ["ed8bc19729c9397459ed", "69e3d4e2155879a9c405", "c8e5d4421f42edf59e30", "265424a6cd67c5a6c740", "b128c9a9702a270960c4", "b662d09b8fbe3c66e5e7"]
+    }
+  },
 
   responsable: "Especialista de Evaluación y Formulación Presupuestal"
 };
@@ -735,34 +758,53 @@ const MESES_L = ["enero","febrero","marzo","abril","mayo","junio","julio","agost
 
 function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("show"),2600); }
 
+/* --- Año seleccionado --- */
+const ANIOS = Object.keys(CONFIG.reportes).sort();
+let anio = (()=>{ try{ const q=new URLSearchParams(location.search).get("anio"); if(q && CONFIG.reportes[q]) return q; }catch(e){} return CONFIG.reportes[CONFIG.anioPorDefecto] ? CONFIG.anioPorDefecto : ANIOS.at(-1); })();
+const R = () => CONFIG.reportes[anio];
+
 /* --- Fecha de corte y referencia temporal --- */
-(function(){
-  const [y,m,d] = CONFIG.fechaCorte.split("-").map(Number);
-  const mesesTrans = m;
-  const pct = Math.round(mesesTrans/12*100);
-  const txt = `${d} de ${MESES_L[m-1]} de ${y}`;
-  $("#cutTxt").textContent = txt;
-  $("#cutTxt2").textContent = `${MESES_L[m-1]} de ${y}`;
-  $("#yearTxt").textContent = y; $("#yearFoot").textContent = y;
+const box = $("#months");
+MESES.forEach(mm=>{ const s=document.createElement("span"); s.textContent=mm; box.appendChild(s); });
+let ringVisto=false;
+function datosCorte(){
+  const f=R().fechaCorte;
+  if(!f) return null;
+  const [y,m,d]=f.split("-").map(Number); return {y,m,d};
+}
+function pintarAnillo(){
+  const c=datosCorte(), meses=c?c.m:0, pct=Math.round(meses/12*100);
+  $("#ringArc").style.strokeDashoffset = 402.1*(1-meses/12);
+  let n=0; const step=()=>{ n+=Math.max(1,Math.ceil(pct/40)); if(n>pct)n=pct; $("#ringPct").textContent=n+"%"; if(n<pct) requestAnimationFrame(step); }; step();
+  [...box.children].forEach((s,i)=>{ s.classList.remove("on","cut"); setTimeout(()=>{ if(i<meses) s.classList.add(i===meses-1?"cut":"on"); }, 90*i); });
+}
+function renderCorte(){
+  const c=datosCorte();
+  document.querySelectorAll(".yearTxt").forEach(e=>e.textContent=anio);
+  $("#yearFoot").textContent = anio;
   $("#respTxt").textContent = CONFIG.responsable;
-  $("#ringTxt").textContent = `${mesesTrans} de 12 meses`;
-  const box = $("#months");
-  MESES.forEach((mm,i)=>{ const s=document.createElement("span"); s.textContent=mm; box.appendChild(s); });
-  const io = new IntersectionObserver(es=>{ es.forEach(e=>{ if(!e.isIntersecting) return;
-      $("#ringArc").style.strokeDashoffset = 402.1*(1-mesesTrans/12);
-      let n=0; const step=()=>{ n+=Math.max(1,Math.ceil(pct/40)); if(n>pct)n=pct; $("#ringPct").textContent=n+"%"; if(n<pct) requestAnimationFrame(step); }; step();
-      [...box.children].forEach((s,i)=> setTimeout(()=>{ if(i<mesesTrans) s.classList.add(i===mesesTrans-1?"cut":"on"); }, 120*i));
-      io.disconnect(); }); },{threshold:.4});
-  io.observe($(".time-card"));
-})();
+  if(c){
+    $("#cutLbl").textContent = "Información al"; $("#cutTxt").textContent = `${c.d} de ${MESES_L[c.m-1]} de ${c.y}`;
+    $("#cutTxt2").textContent = `${MESES_L[c.m-1]} de ${c.y}`;
+    $("#ringTxt").textContent = `${c.m} de 12 meses`;
+  } else {
+    $("#cutLbl").textContent = "Información:"; $("#cutTxt").textContent = `primer cierre de ${anio} pendiente`;
+    $("#cutTxt2").textContent = `— (aún no hay cierres mensuales de ${anio})`;
+    $("#ringTxt").textContent = "sin cierres aún";
+  }
+  if(ringVisto) pintarAnillo();
+}
+renderCorte();
+const io = new IntersectionObserver(es=>{ es.forEach(e=>{ if(!e.isIntersecting) return; ringVisto=true; pintarAnillo(); io.disconnect(); }); },{threshold:.4});
+io.observe($(".time-card"));
 
 /* --- Dashboard: iframe + recorrido guiado --- */
 const iframe = $("#pbi"), loader = $("#loader");
 let hojaActual = 0;
-function urlHoja(i){ const p = CONFIG.pageNames[i]; return p ? `${CONFIG.reportUrl}&pageName=${encodeURIComponent(p)}` : CONFIG.reportUrl; }
+function urlHoja(i){ const p = R().pageNames[i]; return p ? `${R().reportUrl}&pageName=${encodeURIComponent(p)}` : R().reportUrl; }
 function cargar(url){ loader.classList.remove("hide"); iframe.src = url; }
 iframe.addEventListener("load",()=> loader.classList.add("hide"));
-$("#btnOpen").href = CONFIG.reportUrl;
+
 
 function renderTabs(){
   const tabs=$("#tabs");
@@ -777,7 +819,7 @@ function renderTabs(){
 function selHoja(i,user){
   hojaActual=i;
   [...$("#tabs").children].forEach((b,j)=>b.setAttribute("aria-selected", j===i));
-  const h=HOJAS[i], directo=!!CONFIG.pageNames[i];
+  const h=HOJAS[i], directo=!!R().pageNames[i];
   $("#pill").textContent=`Hoja ${i+1} de ${HOJAS.length}`;
   $("#panel").innerHTML=`<div class="panel-in">
     <div class="pbi-name">Pestaña en Power BI: <b>${h.pbi}</b></div><div class="q">${h.q}</div>
@@ -792,17 +834,36 @@ function selHoja(i,user){
   if(user && directo) cargar(urlHoja(i));
   if(user && window.innerWidth<980) $("#frame").scrollIntoView({behavior:"smooth",block:"center"});
 }
-renderTabs(); selHoja(0,false); cargar(urlHoja(0));
+renderTabs(); selHoja(0,false);
+
+/* --- Selector de año (2026 / 2027) --- */
+function renderAnioBtns(){
+  document.querySelectorAll(".yr").forEach(g=>{
+    g.innerHTML = ANIOS.map(a=>`<button type="button" data-a="${a}" aria-pressed="${a===anio}">${a}</button>`).join("");
+  });
+}
+function aplicarAnio(cambio){
+  renderAnioBtns(); renderCorte();
+  $("#btnOpen").href = R().reportUrl;
+  $("#pbi").title = `Ejecutado con Personal e Inversiones ${anio}`;
+  $("#rptYear").textContent = anio;
+  selHoja(hojaActual,false);
+  cargar(urlHoja(hojaActual));
+  try{ const u=new URL(location.href); u.searchParams.set("anio",anio); history.replaceState(null,"",u); }catch(e){}
+  if(cambio) toast(`Mostrando la ejecución ${anio}` + (R().fechaCorte ? "" : " · aún sin cierres mensuales"));
+}
+document.addEventListener("click",e=>{ const b=e.target.closest(".yr button"); if(!b || b.dataset.a===anio) return; anio=b.dataset.a; aplicarAnio(true); });
+aplicarAnio(false);
 
 $("#btnReload").addEventListener("click",()=>{ cargar(urlHoja(hojaActual)); toast("Reporte restablecido: se quitaron los filtros aplicados"); });
 $("#btnFocus").addEventListener("click",()=>{ const on=$("#dash").classList.toggle("focus"); $("#btnFocus span").textContent= on?"Mostrar guía":"Modo enfoque"; });
 $("#btnFull").addEventListener("click",()=>{
   const el=$("#frame"); const f=el.requestFullscreen||el.webkitRequestFullscreen;
-  if(f){ try{ const r=f.call(el); if(r&&r.catch) r.catch(()=>window.open(CONFIG.reportUrl,"_blank")); }catch(e){ window.open(CONFIG.reportUrl,"_blank"); } }
-  else window.open(CONFIG.reportUrl,"_blank");
+  if(f){ try{ const r=f.call(el); if(r&&r.catch) r.catch(()=>window.open(R().reportUrl,"_blank")); }catch(e){ window.open(R().reportUrl,"_blank"); } }
+  else window.open(R().reportUrl,"_blank");
 });
 $("#btnShare").addEventListener("click",async()=>{
-  const link = location.href.split("#")[0]+"#dashboard";
+  const link = location.href.split("#")[0].split("?")[0]+`?anio=${anio}#dashboard`;
   try{ await navigator.clipboard.writeText(link); toast("Enlace copiado al portapapeles"); }
   catch(e){ toast("Copia este enlace: "+link); }
 });
